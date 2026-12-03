@@ -447,25 +447,253 @@ footer a {
 }
 
 /* =========================================
-   10. RESPONSIVE
+   MEDIA QUERIES PARA MÓVIL (ESTANY ENGLISH LAB)
    ========================================= */
+
+/* Tablets en vertical y móviles grandes (hasta 768px) */
 @media (max-width: 768px) {
-  .top-bar, nav {
-    flex-direction: column;
-    text-align: center;
+  /* Reducir aire vertical y horizontal para ganar espacio útil */
+  section,
+  .hero {
+    padding: 3rem 1.25rem;
   }
 
+  /* Barra superior y navegación apiladas y centradas */
+  .top-bar {
+    padding: 0.5rem 1rem;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+
+  nav {
+    padding: 0.85rem 1rem;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+
+  nav ul {
+    justify-content: center;
+    gap: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  /* Hero ajustado a pantalla vertical */
   .hero h1 {
-    font-size: 2rem;
+    font-size: 1.85rem;
+    line-height: 1.22;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    text-align: center;
+    width: 100%;
+  }
+
+  /* Títulos y cuadrículas a una columna */
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  .features-grid,
+  .grid-cursos,
+  .split-cards,
+  .reviews-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .highlight-banner {
+    padding: 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .highlight-banner .btn-secondary {
+    width: auto;
+  }
+
+  /* Tabla con scroll horizontal suave */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+
+  th,
+  td {
+    padding: 0.8rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  .table-note {
+    text-align: left;
+  }
+
+  /* Formulario cómodo en móvil */
+  form {
+    padding: 1.4rem;
   }
 
   .form-row {
     grid-template-columns: 1fr;
+    gap: 0;
   }
 
-  table {
+  /* Evita el zoom automático de iOS al enfocar campos */
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  /* Footer en columna */
+  footer {
+    padding: 2.5rem 1.25rem 1.5rem;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  /* Estilo base del botón hamburguesa (oculto en escritorio) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: var(--primary);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* Animación de las 3 rayas a una "X" cuando está abierto */
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(8.5px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-8.5px) rotate(-45deg);
+}
+
+/* =========================================
+   MEDIA QUERY PARA EL MENÚ MÓVIL
+   ========================================= */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: row; /* Mantiene el logo a la izquierda y el botón a la derecha */
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 1.25rem;
+    position: relative;
+  }
+
+  /* Mostrar botón hamburguesa */
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* Ocultar barra de enlaces por defecto en móvil */
+  nav ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    padding: 0.75rem 0;
+    gap: 0;
+    z-index: 999;
+  }
+
+  /* Mostrar menú desplegable cuando tiene la clase .active */
+  nav ul.active {
+    display: flex;
+  }
+
+  nav ul li {
+    width: 100%;
+    text-align: center;
+  }
+
+  nav ul a {
     display: block;
-    overflow-x: auto;
-    white-space: nowrap;
+    padding: 0.85rem 1.25rem;
+    font-size: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  nav ul li:last-child a {
+    border-bottom: none;
+  }
+
+  nav ul a:hover {
+    background-color: var(--bg-soft);
+  }
+}
+
+}
+
+/* Móviles compactos (hasta 480px) */
+@media (max-width: 480px) {
+  section,
+  .hero {
+    padding: 2.5rem 1rem;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+
+  nav ul {
+    gap: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .features-grid li,
+  .grid-cursos article,
+  .split-cards article,
+  blockquote {
+    padding: 1.25rem;
+  }
+
+  button[type="submit"] {
+    padding: 0.9rem;
+    font-size: 1rem;
   }
 }

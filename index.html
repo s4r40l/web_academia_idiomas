@@ -18,7 +18,15 @@
     
     <nav aria-label="Navegació principal">
       <a href="#inici" class="logo">Estany English Lab</a>
-      <ul>
+
+      <!-- Botó hamburguesa (només visible en mòbil) -->
+      <button class="menu-toggle" id="menu-toggle" aria-label="Obrir menú" aria-expanded="false" aria-controls="nav-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul id="nav-menu">
         <li><a href="#enfocament">El nostre mètode</a></li>
         <li><a href="#programes">Programes</a></li>
         <li><a href="#cambridge">Exàmens Oficials</a></li>
@@ -281,6 +289,25 @@
       <p>&copy; 2026 Estany English Lab (Projecte fictici de mostra) — <a href="#rgpd">Avís Legal i Privacitat</a></p>
     </div>
   </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('active');
+      menuToggle.classList.toggle('active', isOpen);
+      menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        menuToggle.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
 
 </body>
 </html>
